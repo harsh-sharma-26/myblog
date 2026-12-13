@@ -34,4 +34,21 @@ function pickTopic(recentDrafts, random = Math.random) {
   return least[Math.floor(random() * least.length)];
 }
 
-module.exports = { TOPICS, pickTopic };
+// Saare topics pasand ke order me: pehle pickTopic wala, phir baaki (kam likhe gaye pehle, pichla topic sabse aakhir).
+// Kisi topic ke naye articles khatam ho jayein (2026-12-13: overthinking ke Tiny Buddha pe sirf ~2 page hain,
+// sab use ho chuke the) to generator agla topic try karta hai. Warna wahi "sabse kam likha" topic har run me
+// chunta aur har run fail hota, kyunki fail hone se uska count kabhi badhta hi nahi.
+function rankTopics(recentDrafts, random = Math.random) {
+  const first = pickTopic(recentDrafts, random);
+  const counts = new Map(TOPICS.map((topic) => [topic.key, 0]));
+  for (const draft of recentDrafts) {
+    if (counts.has(draft.topic)) counts.set(draft.topic, counts.get(draft.topic) + 1);
+  }
+  const lastTopic = recentDrafts.length ? recentDrafts[0].topic : null;
+  const rest = TOPICS.filter((topic) => topic !== first).sort(
+    (a, b) => (a.key === lastTopic) - (b.key === lastTopic) || counts.get(a.key) - counts.get(b.key),
+  );
+  return [first, ...rest];
+}
+
+module.exports = { TOPICS, pickTopic, rankTopics };

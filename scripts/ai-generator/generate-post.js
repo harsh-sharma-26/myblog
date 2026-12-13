@@ -7,7 +7,7 @@
 //
 // Steps:
 //   1) Site se context: queue me jagah hai? pichle topics / sources / reject reasons   (GET /api/ai-drafts/context)
-//   2) Topic chuno (sabse kam likha gaya)                                              (topics.js)
+//   2) Topic chuno (sabse kam likha gaya; uske articles khatam hon to agla)             (topics.js)
 //   3) RSS se 3-5 asli logon ke articles, jo pehle use nahi hue                         (sources.js)
 //   4) Gemini (free tier) se apne shabdon me post likhwao, JSON format me               (prompts.js)
 //   5) Code se jaancho: format, copy-paste, nakli quotes. Fail -> 2 baar aur koshish      (checks.js)
@@ -25,7 +25,7 @@
 
 require("dotenv").config({ quiet: true });
 const { GoogleGenAI } = require("@google/genai");
-const { pickTopic } = require("./topics");
+const { rankTopics } = require("./topics");
 const { collectArticles } = require("./sources");
 const { SYSTEM_INSTRUCTION, buildPrompt, RESPONSE_SCHEMA } = require("./prompts");
 const { checkDraft } = require("./checks");
@@ -173,16 +173,28 @@ async function main() {
     return;
   }
 
-  // 2) Topic
-  const topic = pickTopic(recent);
-  log(`Topic: ${topic.key}`);
-
-  // 3) Research
-  const usedUrls = recent.flatMap((draft) => draft.sources.map((line) => (line.match(/https?:\/\/\S+/) || [""])[0]));
-  const articles = await collectArticles(topic, usedUrls.filter(Boolean), log);
-  log(`Articles: ${articles.length} (${articles.map((a) => a.site).join(", ")})`);
-  if (articles.length < MIN_ARTICLES) {
-    throw new Error(`Only ${articles.length} usable articles for "${topic.key}" (need ${MIN_ARTICLES}). Feeds may be down.`);
+  // 2 + 3) Topic aur research: pasand ke order me topics try karo, jis topic ke kam se kam MIN_ARTICLES
+  // naye articles milein wahi lo. (Ek topic ke articles khatam ho jayein to poora run fail na ho.)
+  const usedUrls = recent
+    .flatMap((draft) => draft.sources.map((line) => (line.match(/https?:\/\/\S+/) || [""])[0]))
+    .filter(Boolean);
+  let topic;
+  let articles = [];
+  const shortTopics = [];
+  for (const candidate of rankTopics(recent)) {
+    log(`Topic: ${candidate.key}`);
+    const found = await collectArticles(candidate, usedUrls, log);
+    log(`Articles: ${found.length} (${found.map((a) => a.site).join(", ")})`);
+    if (found.length >= MIN_ARTICLES) {
+      topic = candidate;
+      articles = found;
+      break;
+    }
+    shortTopics.push(`${candidate.key}=${found.length}`);
+    log(`  not enough new articles for "${candidate.key}" (need ${MIN_ARTICLES}), trying next topic`);
+  }
+  if (!topic) {
+    throw new Error(`No topic has ${MIN_ARTICLES} usable articles (${shortTopics.join(", ")}). Feeds may be down.`);
   }
 
   // 4 + 5) Likho aur jaancho (ek retry, pichli galti batakar)
