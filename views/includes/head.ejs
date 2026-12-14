@@ -1,18 +1,19 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<%# [UI REDESIGN] theme-color: phone browser ki address bar ka color site ke purple se match karta hai %>
-<meta name="theme-color" content="#6a3df0">
+<%# [UI REDESIGN] theme-color: phone browser ki address bar ka color site ke background se match karta hai (light = cream, dark = navy) %>
+<meta name="theme-color" content="#fff1e4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131b2b" media="(prefers-color-scheme: dark)">
 <title>
   <%= title %>
 </title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<%# [UI REDESIGN] Inter = body text ka modern font, Roboto Slab = headings ka font %>
+<%# [UI REDESIGN] Reddit Sans = poori site ka font (body + headings), reddit.com jaisa look %>
 <%# [PERF] Font CSS render-blocking tha. media="print" + onload trick se ab page ko block nahi karta (noscript = JS band ho tab fallback) %>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Slab:wght@400;700&display=swap"
+<link href="https://fonts.googleapis.com/css2?family=Reddit+Sans:wght@400;500;600;700;800&display=swap"
   rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Slab:wght@400;700&display=swap" rel="stylesheet"></noscript>
+<noscript><link href="https://fonts.googleapis.com/css2?family=Reddit+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 <%# [AUTH - CSRF] Like button jaise fetch() requests form nahi bhejte, to unhe token header me dena padta hai. LikeButton.jsx isi meta tag se token padhta hai. %>
 <% if (locals.csrfToken) { %><meta name="csrf-token" content="<%= csrfToken %>"><% } %>
 <link rel="stylesheet" href="/styles/base.css">

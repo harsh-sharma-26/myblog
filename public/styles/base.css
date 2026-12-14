@@ -21,49 +21,56 @@
 :root {
   color-scheme: light; /* browser ke apne controls (scrollbar, select) bhi light dikhein */
 
-  --bg: #fafaf9; /* page ka background (off-white) */
-  --surface: #ffffff; /* cards / forms ka background */
-  --text: #1c1c1e; /* main text */
-  --muted: #6b6b70; /* halka text (author, hints) */
-  --border: #e7e5e4; /* lines aur borders */
+  /* Palette (colorhunt): #CB7087 rose, #EDBECA blush, #FFD6DC pink, #FFF1E4 cream */
+  --bg: #fff1e4; /* page ka background (cream, palette se) */
+  --surface: #fffbf7; /* cards / forms ka background (cream se thoda safed, taaki card alag dikhe) */
+  --text: #3a2730; /* main text (gehra plum-brown, cream pe aaram se padha jaye) */
+  --muted: #7a5c66; /* halka text (author, hints) */
+  --border: #edbeca; /* lines aur borders (blush, palette se) */
 
-  --accent: #2b5a8c; /* main brand color (shaant neela) */
-  --accent-2: #1f4570; /* accent ka gehra shade (link hover) */
-  --accent-soft: #edf2f8; /* accent ka bahut halka shade (hover/badge) */
+  /* Accent: palette ka #CB7087 cream pe text ke liye bahut halka hai (contrast 3:1),
+     isliye usi rose ka gehra shade, taaki links aur button ka safed text padhne layak rahein. */
+  --accent: #9e405a; /* main brand color (gehra rose) */
+  --accent-2: #84324a; /* accent ka aur gehra shade (link / button hover) */
+  --accent-soft: #ffd6dc; /* halka pink (hover/badge, palette se) */
   --on-accent: #ffffff; /* accent ke upar likha text */
 
-  --danger: #c0392b; /* delete jaisi cheezon ke liye red */
-  --danger-soft: #fbeeec;
+  --danger: #b3362a; /* delete jaisi cheezon ke liye red */
+  --danger-soft: #fde3df;
 
-  --header-bg: rgba(250, 250, 249, 0.9); /* navbar (thoda transparent, blur ke saath) */
-  --shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 12px rgba(0, 0, 0, 0.04);
-  --shadow-hover: 0 2px 4px rgba(0, 0, 0, 0.06), 0 8px 20px rgba(0, 0, 0, 0.08);
+  --header-bg: rgba(255, 241, 228, 0.9); /* navbar (cream, thoda transparent, blur ke saath) */
+  --shadow: 0 1px 2px rgba(110, 50, 70, 0.05), 0 4px 12px rgba(110, 50, 70, 0.06);
+  --shadow-hover: 0 2px 4px rgba(110, 50, 70, 0.08), 0 8px 20px rgba(110, 50, 70, 0.12);
 
   --radius: 16px; /* cards ke gol kone */
   --radius-sm: 10px; /* inputs / buttons ke gol kone */
-  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-heading: "Roboto Slab", Georgia, serif;
+  /* Reddit Sans: Reddit ka apna font (Google Fonts pe free, open license). Body aur headings dono isi me,
+     headings bas bold, jaisa reddit.com pe dikhta hai. */
+  --font-body: "Reddit Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-heading: "Reddit Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 /* Dark mode, case A: user ne khud toggle button se dark chuna (theme.js `data-theme="dark"` lagata hai) */
 :root[data-theme="dark"] {
   color-scheme: dark;
+  /* Palette (colorhunt): #131B2B navy, #2F4A63 slate, #5B91A3 teal, #CFEAE0 mint.
+     Accent palette ke teal se thoda roshan hai, taaki badge/link har background pe padhe ja sakein. */
 
-  --bg: #141415;
-  --surface: #1c1c1e;
-  --text: #ececec;
-  --muted: #a1a1a6;
-  --border: #2e2e31;
+  --bg: #131b2b;
+  --surface: #1a2538;
+  --text: #cfeae0;
+  --muted: #93aeb0;
+  --border: #2f4a63;
 
-  --accent: #8ab4e0;
-  --accent-2: #a9c8ea;
-  --accent-soft: #1f2a36;
-  --on-accent: #10151b;
+  --accent: #6fa6b8;
+  --accent-2: #8dbdcb;
+  --accent-soft: #22364b;
+  --on-accent: #131b2b;
 
   --danger: #f08a80;
-  --danger-soft: #3a1f1d;
+  --danger-soft: #3a2228;
 
-  --header-bg: rgba(20, 20, 21, 0.9);
+  --header-bg: rgba(19, 27, 43, 0.9);
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 12px rgba(0, 0, 0, 0.25);
   --shadow-hover: 0 2px 4px rgba(0, 0, 0, 0.45), 0 8px 20px rgba(0, 0, 0, 0.35);
 }
@@ -75,21 +82,21 @@
   :root:not([data-theme="light"]) {
     color-scheme: dark;
 
-    --bg: #141415;
-    --surface: #1c1c1e;
-    --text: #ececec;
-    --muted: #a1a1a6;
-    --border: #2e2e31;
+    --bg: #131b2b;
+    --surface: #1a2538;
+    --text: #cfeae0;
+    --muted: #93aeb0;
+    --border: #2f4a63;
 
-    --accent: #8ab4e0;
-    --accent-2: #a9c8ea;
-    --accent-soft: #1f2a36;
-    --on-accent: #10151b;
+    --accent: #6fa6b8;
+    --accent-2: #8dbdcb;
+    --accent-soft: #22364b;
+    --on-accent: #131b2b;
 
     --danger: #f08a80;
-    --danger-soft: #3a1f1d;
+    --danger-soft: #3a2228;
 
-    --header-bg: rgba(20, 20, 21, 0.9);
+    --header-bg: rgba(19, 27, 43, 0.9);
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 12px rgba(0, 0, 0, 0.25);
     --shadow-hover: 0 2px 4px rgba(0, 0, 0, 0.45), 0 8px 20px rgba(0, 0, 0, 0.35);
   }
